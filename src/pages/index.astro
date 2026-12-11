@@ -2,7 +2,7 @@
 // Homepage, five sections: hero, Recompete Radar proof, how it's built,
 // about, contact. One message: Peter takes messy real-world data, tests it,
 // and turns it into explainable reporting and tools. Recompete Radar is the proof.
-// Story text is copied from the stories' own headlines and findings.
+// Story summaries retain the dated snapshots and distinguish obligations from future spending.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StoryCard from "../components/StoryCard.astro";
 import ReportCard from "../components/ReportCard.astro";
@@ -10,13 +10,13 @@ import HowItsBuilt from "../components/HowItsBuilt.astro";
 
 const latestStory = {
   href: "/stories/contracts-coming-due/",
-  title: "$62.9 billion in federal work comes up for grabs in the next 12 months",
+  title: "$62.9 billion in historical obligations on awards with reported final-period end dates in 2026–27",
   finding:
-    "11,794 contracts at 20 civilian agencies reach the end of their final period by November 2027, and a quarter of the money ends in a single month: September.",
+    "The Nov. 8, 2026 snapshot covers 11,794 professional services awards at 20 civilian agencies with end dates from Nov. 8, 2026 to Nov. 7, 2027. The story treats an award as in its final period when its current end date is within three months of its latest possible end date. These lifetime obligations are not a forecast of future spending or guaranteed recompetes.",
   asOfLabel: "Nov. 8, 2026",
   asOf: "2026-11-08",
   image: "/stories/contracts-coming-due/og-image.jpg",
-  imageAlt: "Monthly contract dollars, with the largest bar in September.",
+  imageAlt: "Historical lifetime obligations by reported award end month, with September the largest cohort; Nov. 8, 2026 snapshot.",
 };
 
 // Each pillar pairs organizational work at NAHB with Recompete Radar.
@@ -34,7 +34,7 @@ const pillars = [
   },
   {
     title: "Reporting that is ready for a decision",
-    text: "Warehouse tables turned into clear visual stories, Tableau and Power BI dashboards, and plain-language takeaways for leadership and operators.",
+    text: "Warehouse tables turned into clear visual stories, Tableau dashboards and reporting workflows, and plain-language takeaways for leadership and operators.",
     proof: "Executive dashboards at NAHB · data stories and a visual report below",
   },
 ];
