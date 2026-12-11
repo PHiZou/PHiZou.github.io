@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = "Peter Hagen – Data & Analytics",
+  title = "Peter Hagen – Data Analysis & Analytics Engineering",
   description = "Peter Hagen takes messy real-world data, tests it, and turns it into explainable reporting and tools. Main project: Recompete Radar, built end to end on Snowflake and dbt.",
 } = Astro.props as Props;
 
@@ -50,7 +50,7 @@ const isActive = (href: string) =>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={`https://phizou.github.io${Astro.url.pathname}`} />
-    <meta property="og:site_name" content="Peter Hagen – Portfolio" />
+    <meta property="og:site_name" content="Peter Hagen – Data Analysis & Analytics Engineering" />
     <meta property="og:image" content="https://phizou.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -78,7 +78,7 @@ const isActive = (href: string) =>
         <div class="site-header-inner">
           <a href="/" class="brand">
             <span class="brand-name">Peter Hagen</span>
-            <span class="brand-sub">Data & Analytics · NOVA/DMV</span>
+            <span class="brand-sub">Data Analysis & Analytics Engineering</span>
           </a>
           <nav aria-label="Main navigation" class="site-nav">
             {NAV_ITEMS.map((item) => (
@@ -108,7 +108,7 @@ const isActive = (href: string) =>
           <div>
             <div class="footer-name">Peter Hagen</div>
             <div class="footer-tagline">
-              Data & Analytics · NOVA/DMV · Open to full-time roles
+              Data Analysis & Analytics Engineering · NOVA/DMV · Open to full-time roles
             </div>
           </div>
           <div class="footer-links">
