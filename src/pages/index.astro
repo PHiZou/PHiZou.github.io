@@ -5,7 +5,6 @@
 // Story summaries retain the dated snapshots and distinguish obligations from future spending.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StoryCard from "../components/StoryCard.astro";
-import ReportCard from "../components/ReportCard.astro";
 import HowItsBuilt from "../components/HowItsBuilt.astro";
 
 const latestStory = {
@@ -19,28 +18,6 @@ const latestStory = {
   imageAlt: "Historical lifetime obligations by reported award end month, with September the largest cohort; Nov. 8, 2026 snapshot.",
 };
 
-// Each pillar pairs organizational work at NAHB with Recompete Radar.
-// Tools named here (Tableau, Power BI, Snowflake, dbt) are on the resume PDF.
-const pillars = [
-  {
-    title: "Messy source data, made into tables people trust",
-    text: "I catch silent parser drops, duplicate filings and broken keys before they reach an executive report.",
-    proof: "114K+ member records at NAHB · 484,242 award records in Snowflake and dbt (Nov. 8, 2026)",
-    img: "/images/visuals/pillar-messy.webp",
-  },
-  {
-    title: "Models people can interrogate",
-    text: "KPIs and backtested scorecards where every driver is visible, tested on data the model has not seen instead of shipped as a black box.",
-    proof: "KPI definitions at NAHB · two backtested scorecards in Recompete Radar",
-    img: "/images/visuals/pillar-models.webp",
-  },
-  {
-    title: "Reporting that is ready for a decision",
-    text: "Warehouse tables turned into clear visual stories, Tableau dashboards and reporting workflows, and plain-language takeaways for leadership and operators.",
-    proof: "One total, three ways to count it: $107.8B, $98.0B or $50.7B in subcontract dollars · Recompete Radar warehouse, Nov. 8, 2026",
-    img: "/images/visuals/pillar-reporting.webp",
-  },
-];
 
 const secondStory = {
   href: "/stories/hhs-contracting/",
@@ -64,7 +41,6 @@ const shorts = [
 // Contract figures checked in the warehouse on Dec. 12, 2026: award 75FCMC18F0001
 // (Noridian), $407.4M obligated, current end date May 9, 2027, last updated Sept. 15, 2026.
   { id: "zT1XCBav8nQ", title: "Medicare's $34B problem and a contract with a May 2027 end date", asOf: "Contract data as of its Sept. 15, 2026 update" },
-  { id: "Yxab_htY828", title: "Who makes sure Medicare and Medicaid money goes out right?", asOf: "Contract data as of its Sept. 15, 2026 update" },
 ];
 ---
 
@@ -73,10 +49,6 @@ const shorts = [
   <section class="hero-mesh hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-      <div class="hero-badges">
-        <span class="hero-badge hero-badge-teal">Northern Virginia · DMV</span>
-        <span class="hero-badge hero-badge-amber">Open to full-time roles</span>
-      </div>
       <h1 class="hero-title">I build data products that turn messy public data into decisions.</h1>
       <p class="hero-lede">
         114K+ member records at the National Association of Home Builders. 484,242 federal
@@ -96,22 +68,6 @@ const shorts = [
     </div>
   </section>
 
-  <!-- WHAT I BRING -->
-  <section class="section pillars-section" aria-labelledby="pillars-title">
-    <div class="wrap">
-      <h2 id="pillars-title" class="eyebrow">What I bring to a data team</h2>
-      <div class="pillars">
-        {pillars.map((p, i) => (
-          <div class="pillar">
-            <img class="pillar-img" src={p.img} alt="" width="800" height="600" loading="lazy" decoding="async" />
-            <span class="pillar-num mono">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{p.title}</h3>
-            <p class="pillar-proof">{p.proof}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <!-- 2 · RECOMPETE RADAR: THE PROOF -->
   <section id="work" class="section amber-mesh anchor-target">
@@ -145,9 +101,6 @@ const shorts = [
         </picture>
         <span class="product-go">See the four fixes →</span>
       </a>
-      <div class="report-slot">
-        <ReportCard />
-      </div>
 
       <p class="app-note">
         The app's worked examples trace three contracts from the award record to their reported suppliers:
@@ -205,7 +158,7 @@ const shorts = [
 
   <!-- 4 · ABOUT -->
   <section id="about" class="section anchor-target">
-    <div class="wrap bg-grid">
+    <div class="wrap">
       <div>
         <div class="eyebrow" style="margin-bottom: 8px;">About</div>
         <h2 class="sec-title" style="margin-top: 0;">I'm Peter Hagen, an analyst who builds.</h2>
@@ -217,7 +170,6 @@ const shorts = [
           <a href="/resume" class="btn-outline">Resume</a>
         </div>
       </div>
-      <img class="about-art" src="/images/visuals/about.webp" alt="" width="800" height="800" loading="lazy" />
     </div>
     <div class="wrap">
       <ul class="roles" aria-label="Roles">
@@ -258,7 +210,7 @@ const shorts = [
   .hero-copy, .hero-story { min-width: 0; }
   .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
   .hero-title {
-    margin-top: 20px;
+    margin-top: 0;
     font-size: clamp(2.2rem, 4.3vw, 3.3rem);
     font-weight: 700;
     line-height: 1.08;
@@ -301,20 +253,12 @@ const shorts = [
   .product-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
   .product-desc { font-size: .9375rem; line-height: 1.65; color: var(--ink-2); }
   .product-go { margin-top: auto; padding-top: 10px; font-size: 0.8125rem; font-weight: 600; color: var(--teal-text); }
-  .report-slot { margin-top: 28px; }
-  .pillars-section { padding-top: 40px; padding-bottom: 44px; }
-  .pillars { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .pillar { min-width: 0; padding-top: 16px; border-top: 2px solid var(--border-strong); }
-  .pillar-num { font-size: .6875rem; color: var(--amber); }
-  .pillar h3 { margin-top: 6px; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; line-height: 1.25; color: var(--ink); text-wrap: balance; }
-  .pillar p { margin-top: 10px; font-size: .9375rem; line-height: 1.65; color: var(--ink-2); }
-  .pillar p.pillar-proof { font-size: .75rem; line-height: 1.55; color: var(--ink-3); }
   .scope { margin-top: 10px; font-size: .8125rem; line-height: 1.6; color: var(--ink-3); max-width: 560px; }
-  .signals { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; }
+  .signals { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 40ch) 220px; justify-content: start; gap: 48px; align-items: center; }
   .signals-desc { margin-top: 8px; font-size: .875rem; line-height: 1.6; color: var(--ink-3); max-width: 36ch; }
   .signals-desc a { font-weight: 600; color: var(--teal-text); text-decoration: none; white-space: nowrap; }
   .signals-desc a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .signals-grid { display: grid; grid-template-columns: repeat(2, 200px); gap: 20px; }
+  .signals-grid { display: grid; grid-template-columns: 220px; gap: 20px; }
   .short { margin: 0; }
   .short-frame { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--ink); }
   .short-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -338,7 +282,6 @@ const shorts = [
     -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
     mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
   }
-  .pillar-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 0 0 1px var(--border); }
   .wide-picture { display: block; }
   .wide-link { display: block; margin-top: 24px; text-decoration: none; border-radius: 12px; }
   .wide-graphic { width: 100%; height: auto; display: block; margin-top: 28px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .3s cubic-bezier(.16,1,.3,1); }
@@ -357,14 +300,6 @@ const shorts = [
   .role-org { font-size: .875rem; color: var(--ink-3); }
   .edu { margin-top: 14px; font-size: .75rem; color: var(--ink-3); }
   @media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 2px; } }
-  .about-art {
-    width: 100%;
-    max-width: 360px;
-    height: auto;
-    justify-self: end;
-    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 76%, transparent 100%);
-    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 76%, transparent 100%);
-  }
   .technical-image img { width: 100%; height: auto; border-radius: 5px; display: block; }
   .product:focus-visible, .technical-image:focus-visible, .text-link:focus-visible, .hero-resume:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 5px; }
 
@@ -381,15 +316,13 @@ const shorts = [
     .hero-copy { max-width: 640px; }
     .hero-story { max-width: 620px; }
     .bg-grid { grid-template-columns: 1fr; gap: 20px; }
-    .about-art { justify-self: center; max-width: 280px; }
   }
   @media (max-width: 760px) {
     .hero { padding: 48px 18px 44px; }
     .section { padding-left: 18px; padding-right: 18px; }
     .products { grid-template-columns: 1fr; gap: 24px; }
     .signals { grid-template-columns: 1fr; }
-    .signals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .pillars { grid-template-columns: 1fr; gap: 22px; }
+    .signals-grid { grid-template-columns: minmax(0, 260px); }
     .built-head .technical-image { display: none; }
       .hero-title { font-size: clamp(2.2rem, 8vw, 3.2rem); }
     .product-copy { padding: 22px; }
