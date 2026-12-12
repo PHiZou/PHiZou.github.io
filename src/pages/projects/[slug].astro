@@ -1,21 +1,15 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProjectArticle from "../../components/projects/ProjectArticle.astro";
-
+// Supporting project pages are unlinked from the public site (Dec. 12, 2026).
+// The page template is kept in _[slug].astro and the write-ups in src/content/projects;
+// rename _[slug].astro back to [slug].astro to restore them.
+// Old links redirect to the Recompete Radar hub so they don't 404.
 export async function getStaticPaths() {
   const { getCollection } = await import("astro:content");
   const projects = await getCollection("projects");
   // The flagship case study has its own hand-built page (sunlight-recompete-radar.astro).
-  return projects.filter((project) => project.slug !== "sunlight-recompete-radar").map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  return projects
+    .filter((project) => project.slug !== "sunlight-recompete-radar")
+    .map((project) => ({ params: { slug: project.slug } }));
 }
-
-const { project } = Astro.props;
-const { data } = project;
+return Astro.redirect("/recompete-radar", 301);
 ---
-
-<BaseLayout title={`${data.title} – Project – Peter Hagen`} description={data.summary}>
-  <ProjectArticle project={project} />
-</BaseLayout>
