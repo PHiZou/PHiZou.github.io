@@ -21,7 +21,7 @@ const flow = [
 const growth = [
   { stage: "First", text: "One agency (DHS) on Postgres." },
   { stage: "Then", text: "Six agencies, same Postgres setup." },
-  { stage: "Now", text: "Snowflake and dbt. 20 civilian agencies and 12 service categories, FY2008 onward: 484,242 prime contract awards." },
+  { stage: "Now", text: "Snowflake and dbt. 20 civilian agencies and 12 service categories, FY2008 onward: 484,242 prime contract awards as of Nov. 8, 2026." },
 ];
 ---
 
@@ -36,8 +36,8 @@ const growth = [
     ))}
   </ol>
   <p class="flow-foot">
-    Airflow DAGs are built and tested for the weekly refresh, nightly SAM.gov notice loads and
-    daily freshness checks, alongside a GitHub Actions refresh workflow.
+    Since Nov. 12, 2026, Airflow has run a weekly award refresh, nightly SAM.gov notice loads
+    and a daily freshness check, so the live counts change from week to week.
   </p>
 
   <div class:list={["built-grid", { "built-grid-compact": compact }]}>

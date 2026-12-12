@@ -25,7 +25,7 @@ const pillars = [
   {
     title: "Messy source data, made into tables people trust",
     text: "I catch silent parser drops, duplicate filings and broken keys before they reach an executive report.",
-    proof: "114K+ member records at NAHB · 484,242 award records in Snowflake and dbt",
+    proof: "114K+ member records at NAHB · 484,242 award records in Snowflake and dbt (Nov. 8, 2026)",
   },
   {
     title: "Models people can interrogate",
@@ -51,8 +51,10 @@ const secondStory = {
 };
 // Contract Signals Shorts (public, channel @ContractSignalsData).
 const shorts = [
-  { id: "zT1XCBav8nQ", title: "Medicare's $34B problem and a contract with a May 2027 end date" },
-  { id: "Yxab_htY828", title: "Who makes sure Medicare and Medicaid money goes out right?" },
+// Contract figures checked in the warehouse on Dec. 12, 2026: award 75FCMC18F0001
+// (Noridian), $407.4M obligated, current end date May 9, 2027, last updated Sept. 15, 2026.
+  { id: "zT1XCBav8nQ", title: "Medicare's $34B problem and a contract with a May 2027 end date", asOf: "Contract data as of its Sept. 15, 2026 update" },
+  { id: "Yxab_htY828", title: "Who makes sure Medicare and Medicaid money goes out right?", asOf: "Contract data as of its Sept. 15, 2026 update" },
 ];
 ---
 
@@ -116,7 +118,8 @@ const shorts = [
             the transferable part.
           </p>
           <p class="scope">
-            Scope today: 484,242 prime contract awards at 20 civilian agencies, FY2008 onward. No DoD.
+            Scope: 484,242 prime contract awards at 20 civilian agencies, FY2008 onward. No DoD.
+            Figures are from the Nov. 8, 2026 snapshot. Airflow refreshes the data every week, so live counts change over time.
           </p>
         </div>
         <a href="/recompete-radar" class="text-link">Everything from Recompete Radar →</a>
@@ -173,7 +176,7 @@ const shorts = [
                   allowfullscreen
                 ></iframe>
               </div>
-              <figcaption>{s.title}</figcaption>
+              <figcaption>{s.title}<span class="short-asof">{s.asOf}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -317,6 +320,7 @@ const shorts = [
   .short-frame { aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--ink); }
   .short-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .short figcaption { margin-top: 8px; font-size: .75rem; line-height: 1.45; color: var(--ink-4); }
+  .short-asof { display: block; margin-top: 2px; font-size: .6875rem; color: var(--ink-4); opacity: .85; }
   .app-note { margin-top: 24px; font-size: .8125rem; color: var(--ink-3); }
   .app-note a { font-weight: 600; color: var(--teal-text); text-decoration: none; }
   .app-note a:hover { text-decoration: underline; text-underline-offset: 4px; }

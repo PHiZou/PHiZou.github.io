@@ -28,9 +28,9 @@ const glance = [
 ];
 
 const stats = [
-  { value: "484,242", label: "contract awards modeled", note: "FY2008 onward" },
+  { value: "484,242", label: "contract awards modeled", note: "FY2008 onward, Nov. 8, 2026 snapshot" },
   { value: "20 × 12", label: "agencies × service categories", note: "civilian only, no DoD" },
-  { value: "27,673", label: "expiring contracts ranked", note: "ending within 36 months" },
+  { value: "27,673", label: "expiring contracts ranked", note: "ending within 36 months, Nov. 8, 2026" },
   { value: "0.84", label: "backtest AUC, incumbent retention", note: "placebo check: 0.80 (see trap 4)" },
 ];
 
@@ -72,7 +72,7 @@ const pipeline = [
   { step: "Store", tool: "Snowflake", text: "Raw files staged and loaded unchanged, under a key-pair service user rather than a personal login." },
   { step: "Model & test", tool: "dbt", text: "Staging, award, vendor and candidate models, with tests that fail the build when a rule breaks." },
   { step: "Score", tool: "SQL + Python", text: "Two small logistic scorecards. Weights are fitted on past outcomes, stored as a reviewed file, and applied in SQL." },
-  { step: "Schedule", tool: "Airflow", text: "DAGs for a weekly award refresh, nightly SAM.gov notice loads and a daily freshness check. Built and tested locally, not yet running on a schedule." },
+  { step: "Schedule", tool: "Airflow", text: "DAGs for a weekly award refresh, nightly SAM.gov notice loads and a daily freshness check. Running on a schedule since Nov. 12, 2026, so live counts change from week to week." },
   { step: "Serve", tool: "Postgres · FastAPI · Next.js", text: "Only the finished tables are copied to a small serving database behind an API and web app." },
 ];
 
@@ -103,7 +103,7 @@ const decisions = [
 const status = [
   { where: "Public code repository", what: "Warehouse move, 20-agency scope, backtested scorecards, weekly refresh workflow.", state: "Public", cls: "badge-live" },
   { where: "Live web app", what: "The ranked view runs on the 20-agency data. Its Insights page still shows an August 2026 analysis of five agencies.", state: "Public", cls: "badge-live" },
-  { where: "Warehouse and local branch", what: "Option-date fix and backfill, subcontract de-duplication, description cleanup, enrichment jobs and Airflow DAGs (written and tested, not yet scheduled).", state: "Not yet released", cls: "badge-saas" },
+  { where: "Warehouse and local branch", what: "Option-date fix and backfill, subcontract de-duplication, description cleanup, enrichment jobs and Airflow DAGs (running weekly since Nov. 12, 2026).", state: "Not yet released", cls: "badge-saas" },
   { where: "Additional sources", what: "SAM.gov notices and vendor registrations support the open-notice counts and small-business shares in the contracts-coming-due story. Source terms reviewed; publication cleared.", state: "Public", cls: "badge-live" },
 ];
 
