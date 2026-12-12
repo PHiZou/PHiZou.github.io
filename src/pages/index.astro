@@ -26,16 +26,19 @@ const pillars = [
     title: "Messy source data, made into tables people trust",
     text: "I catch silent parser drops, duplicate filings and broken keys before they reach an executive report.",
     proof: "114K+ member records at NAHB · 484,242 award records in Snowflake and dbt (Nov. 8, 2026)",
+    img: "/images/visuals/pillar-messy.webp",
   },
   {
     title: "Models people can interrogate",
     text: "KPIs and backtested scorecards where every driver is visible, tested on data the model has not seen instead of shipped as a black box.",
     proof: "KPI definitions at NAHB · two backtested scorecards in Recompete Radar",
+    img: "/images/visuals/pillar-models.webp",
   },
   {
     title: "Reporting that is ready for a decision",
     text: "Warehouse tables turned into clear visual stories, Tableau dashboards and reporting workflows, and plain-language takeaways for leadership and operators.",
-    proof: "Executive dashboards at NAHB · data stories and a visual report below",
+    proof: "One total, three ways to count it: $107.8B, $98.0B or $50.7B in subcontract dollars · Recompete Radar warehouse, Nov. 8, 2026",
+    img: "/images/visuals/pillar-reporting.webp",
   },
 ];
 
@@ -49,6 +52,13 @@ const secondStory = {
   image: "/stories/hhs-contracting/og-image.jpg",
   imageAlt: "Contract spending by HHS division, with CMS receiving the largest share.",
 };
+// Roles, newest first. Dates match src/pages/resume.astro.
+const roles = [
+  { when: "2026 to now", title: "Builder, Recompete Radar", org: "Independent project · Snowflake and dbt" },
+  { when: "2023 to 2025", title: "Senior Data Analyst; earlier Director, Membership Data", org: "National Association of Home Builders" },
+  { when: "2019 to 2020", title: "Business Analyst", org: "Defense Government Contracting International (DGCI)" },
+  { when: "2016 to 2018", title: "Business Analyst", org: "Jovie" },
+];
 // Contract Signals Shorts (public, channel @ContractSignalsData).
 const shorts = [
 // Contract figures checked in the warehouse on Dec. 12, 2026: award 75FCMC18F0001
@@ -69,10 +79,8 @@ const shorts = [
       </div>
       <h1 class="hero-title">I build data products that turn messy public data into decisions.</h1>
       <p class="hero-lede">
-        I take messy real-world data, test it, find where it breaks, and turn it into reporting
-        and tools people can explain. I did that with 114K+ member records at the National
-        Association of Home Builders, and I do it end to end in <strong>Recompete Radar</strong>,
-        my Snowflake and dbt project.
+        114K+ member records at the National Association of Home Builders. 484,242 federal
+        contract awards in <strong>Recompete Radar</strong>, my Snowflake and dbt project.
       </p>
       <div class="hero-cta">
         <a href="#work" class="btn-primary btn-amber">See the work</a>
@@ -83,7 +91,7 @@ const shorts = [
       </p>
       </div>
       <div class="hero-story">
-        <StoryCard {...latestStory} label="Which contracts end next?" headingLevel="h2" eager />
+        <img class="hero-art" src="/images/visuals/hero.webp" alt="Illustration: messy paper records pass through a filter and come out as clean tables, a bar chart and a radar sweep." width="1600" height="1000" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -95,9 +103,9 @@ const shorts = [
       <div class="pillars">
         {pillars.map((p, i) => (
           <div class="pillar">
+            <img class="pillar-img" src={p.img} alt="" width="800" height="600" loading="lazy" decoding="async" />
             <span class="pillar-num mono">{String(i + 1).padStart(2, "0")}</span>
             <h3>{p.title}</h3>
-            <p>{p.text}</p>
             <p class="pillar-proof">{p.proof}</p>
           </div>
         ))}
@@ -117,34 +125,26 @@ const shorts = [
             each one ranks where it does. Federal contracting is the subject matter. The work is
             the transferable part.
           </p>
-          <p class="scope">
-            Scope: 484,242 prime contract awards at 20 civilian agencies, FY2008 onward. No DoD.
-            Figures are from the Nov. 8, 2026 snapshot. Airflow refreshes the data every week, so live counts change over time.
-          </p>
+
         </div>
         <a href="/recompete-radar" class="text-link">Everything from Recompete Radar →</a>
       </div>
 
+      <picture class="wide-picture">
+        <source media="(max-width: 760px)" srcset="/images/visuals/stats-strip-mobile.webp" width="390" height="380" />
+        <img class="wide-graphic" src="/images/visuals/stats-strip.webp" alt="Recompete Radar at a glance, Nov. 8, 2026 snapshot: 445,864 option end dates restored after a parser fix, 92% of 484,242 awards; 484,242 contract awards modeled, FY2008 onward; 20 civilian agencies by 12 service categories, no DoD; 27,673 expiring contracts ranked, ending within 36 months." width="1600" height="340" loading="lazy" />
+      </picture>
       <div class="products">
+        <div class="reveal"><StoryCard {...latestStory} label="Which contracts end next?" /></div>
         <div class="reveal"><StoryCard {...secondStory} label="Who does the work at HHS?" /></div>
-        <a href="/projects/sunlight-recompete-radar#brief" class="product reveal">
-          <div class="product-art brief-image">
-            <img src="/images/recompete-radar/brief-preview.webp" alt="An excerpt from the brief showing the date-parser fix and the restored dates." width="1280" height="720" loading="lazy" decoding="async" />
-          </div>
-          <div class="product-copy">
-            <span class="product-kind">What broke, and how I caught it</span>
-            <h3 class="product-title">Four traps in public contract data</h3>
-            <span class="product-desc">
-              445,864 option dates vanished without an error. Subcontract re-filings doubled the
-              dollar total ($107.8B against $50.7B). Bid counts turned out to be placeholders. My
-              first score tied 54% of candidate contracts at its maximum. See how each was caught
-              and fixed.
-            </span>
-            <span class="product-go">See the four fixes →</span>
-          </div>
-        </a>
       </div>
-
+      <a href="/projects/sunlight-recompete-radar#brief" class="traps-graphic" aria-label="Read the brief: four traps in public contract data">
+        <picture class="wide-picture">
+          <source media="(max-width: 760px)" srcset="/images/visuals/four-traps-mobile.webp" width="390" height="996" />
+          <img class="wide-graphic" src="/images/visuals/four-traps.webp" alt="Four traps in public contract data. 1: a date format erased 445,864 option dates; the fix restored 445,864 (92% of 484,242). 2: subcontract reports double-count; summing every report gives $107.8B, keeping the latest valid report gives $50.7B. 3: 999 is used as a placeholder bid count; raw rows with a blank award type average 78 bids, real order-level competition is about two or three. 4: tie-rate chart of candidates tied at the maximum score shows 54% for the first score and under 8% after the rebuild; retention AUC rose from 0.56 to 0.84, with a placebo window still at 0.80, so it is a ranking, not odds." width="1600" height="900" loading="lazy" />
+        </picture>
+        <span class="product-go">See the four fixes →</span>
+      </a>
       <div class="report-slot">
         <ReportCard />
       </div>
@@ -192,11 +192,14 @@ const shorts = [
           <div class="eyebrow">How it's built</div>
           <h2 class="sec-title">From a public download to a web app.</h2>
         </div>
-        <a href="/recompete-radar/architecture/" class="technical-image" aria-label="Explore the system schematics">
-          <img src="/recompete-radar/architecture/og-image.png" alt="A block diagram tracing public data through the warehouse to the web app." width="1200" height="630" loading="lazy" />
-        </a>
+        <a href="/recompete-radar/architecture/" class="text-link">Explore the system schematics →</a>
       </div>
-      <HowItsBuilt compact />
+      <a href="/recompete-radar/architecture/" class="wide-link">
+        <picture class="wide-picture">
+          <source media="(max-width: 760px)" srcset="/images/visuals/pipeline-mobile.webp" width="390" height="738" />
+          <img class="wide-graphic" src="/images/visuals/pipeline.webp" alt="How Recompete Radar is built: USAspending downloads, Python ingestion with retry and backoff, Snowflake staging and COPY INTO, dbt staging, backtest and tested marts, Neon Postgres with only the tables the app reads, a read-only FastAPI, and a Next.js web app on Vercel. Airflow · weekly Sunday refresh." width="1600" height="330" loading="lazy" />
+        </picture>
+      </a>
     </div>
   </section>
 
@@ -214,24 +217,19 @@ const shorts = [
           <a href="/resume" class="btn-outline">Resume</a>
         </div>
       </div>
-      <div class="bg-items">
-        <div>
-          <div class="org">National Association of Home Builders</div>
-          <p>
-            Senior Data Analyst (Jul 2024 to Jul 2025), after serving as Director, Membership
-            Data (Feb 2023 to Jul 2024). Reporting, segmentation and data-quality work on
-            <strong>114K+ member records</strong> across 500+ local associations.
-          </p>
-        </div>
-        <div>
-          <div class="org">Defense Government Contracting International (DGCI)</div>
-          <p>Business Analyst. DoD / DLA fuel-bid analysis.</p>
-        </div>
-        <p class="edu">
-          M.S. Systems Engineering, George Mason University · B.S. Industrial &amp; Systems
-          Engineering, Virginia Tech
-        </p>
-      </div>
+      <img class="about-art" src="/images/visuals/about.webp" alt="" width="800" height="800" loading="lazy" />
+    </div>
+    <div class="wrap">
+      <ul class="roles" aria-label="Roles">
+        {roles.map((r) => (
+          <li class="role">
+            <span class="role-when mono">{r.when}</span>
+            <span class="role-title">{r.title}</span>
+            <span class="role-org">{r.org}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="edu">M.S. Systems Engineering, George Mason University · B.S. Industrial &amp; Systems Engineering, Virginia Tech</p>
     </div>
   </section>
 
@@ -290,6 +288,8 @@ const shorts = [
   .text-link { font-size: .8125rem; font-weight: 600; color: var(--teal-text); text-decoration: none; }
   .text-link:hover, .hero-resume:hover { text-decoration: underline; text-underline-offset: 4px; }
   .products { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .products > .reveal { display: flex; }
+  .products > .reveal > :global(*) { flex: 1; }
   .product { min-width: 0; display: flex; flex-direction: column; border-radius: 12px; background: var(--bg-card); box-shadow: 0 0 0 1px var(--border); overflow: hidden; text-decoration: none; transition: box-shadow .3s cubic-bezier(.16,1,.3,1); }
   .product:hover { box-shadow: 0 0 0 1px var(--border-strong), 0 12px 36px oklch(.42 .03 200 / .07); }
   .product-art { margin: 10px 10px 0; aspect-ratio: 1.9; overflow: hidden; border-radius: 5px; }
@@ -323,7 +323,7 @@ const shorts = [
   .app-note { margin-top: 24px; font-size: .8125rem; color: var(--ink-3); }
   .app-note a { font-weight: 600; color: var(--teal-text); text-decoration: none; }
   .app-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .built-head { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+  .built-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px 28px; }
   .built-head .technical-image { flex: 0 0 200px; }
   .about-intro { margin-top: 12px; font-size: .9375rem; line-height: 1.7; color: var(--ink-2); max-width: 420px; }
   .about-links { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -331,6 +331,40 @@ const shorts = [
   .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
   .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
+  .hero-art {
+    width: 100%;
+    height: auto;
+    display: block;
+    -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  }
+  .pillar-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 0 0 1px var(--border); }
+  .wide-picture { display: block; }
+  .wide-link { display: block; margin-top: 24px; text-decoration: none; border-radius: 12px; }
+  .wide-graphic { width: 100%; height: auto; display: block; margin-top: 28px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .3s cubic-bezier(.16,1,.3,1); }
+  .wide-link .wide-graphic { margin-top: 0; }
+  .wide-link:hover .wide-graphic { box-shadow: 0 0 0 1px var(--border-strong), 0 12px 36px oklch(.42 .03 200 / .07); }
+  .traps-graphic { display: block; margin-top: 28px; text-decoration: none; border-radius: 12px; }
+  .traps-graphic .wide-graphic { margin-top: 0; }
+  .traps-graphic:hover .wide-graphic { box-shadow: 0 0 0 1px var(--border-strong), 0 12px 36px oklch(.42 .03 200 / .07); }
+  .traps-graphic .product-go { display: inline-block; margin-top: 10px; padding-top: 0; }
+  .traps-graphic:hover .product-go { text-decoration: underline; text-underline-offset: 4px; }
+  .traps-graphic:focus-visible, .wide-link:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 5px; }
+  .roles { list-style: none; margin-top: 28px; padding: 0; border-top: 1px solid var(--border); }
+  .role { display: grid; grid-template-columns: 130px minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .role-when { font-size: .75rem; color: var(--amber); }
+  .role-title { font-size: .9375rem; font-weight: 600; color: var(--ink); }
+  .role-org { font-size: .875rem; color: var(--ink-3); }
+  .edu { margin-top: 14px; font-size: .75rem; color: var(--ink-3); }
+  @media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 2px; } }
+  .about-art {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    justify-self: end;
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 76%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 76%, transparent 100%);
+  }
   .technical-image img { width: 100%; height: auto; border-radius: 5px; display: block; }
   .product:focus-visible, .technical-image:focus-visible, .text-link:focus-visible, .hero-resume:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 5px; }
 
@@ -346,7 +380,8 @@ const shorts = [
     .hero-grid { grid-template-columns: 1fr; gap: 32px; }
     .hero-copy { max-width: 640px; }
     .hero-story { max-width: 620px; }
-    .bg-grid { grid-template-columns: 1fr; gap: 16px; }
+    .bg-grid { grid-template-columns: 1fr; gap: 20px; }
+    .about-art { justify-self: center; max-width: 280px; }
   }
   @media (max-width: 760px) {
     .hero { padding: 48px 18px 44px; }
