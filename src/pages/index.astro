@@ -49,13 +49,14 @@ const shorts = [
   <section class="hero-mesh hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-      <h1 class="hero-title">I build data products that turn messy public data into decisions.</h1>
+      <h1 class="hero-title">The numbers can look right and still be wrong.</h1>
       <p class="hero-lede">
-        114K+ member records at the National Association of Home Builders. 484,242 federal
-        contract awards in <strong>Recompete Radar</strong>, my Snowflake and dbt project.
+        I’m Peter Hagen, a data analyst who builds and tests the pipelines behind the reports. In
+        <strong>Recompete Radar</strong>, I found and restored 445,864 contract option dates that had
+        silently disappeared.
       </p>
       <div class="hero-cta">
-        <a href="#work" class="btn-primary btn-amber">See the work</a>
+        <a href="#traps" class="btn-primary btn-amber">See what broke</a>
         <a href="/resume" class="hero-resume">Resume →</a>
       </div>
       <p class="hero-roles">
@@ -94,7 +95,7 @@ const shorts = [
         <div class="reveal"><StoryCard {...latestStory} label="Which contracts end next?" /></div>
         <div class="reveal"><StoryCard {...secondStory} label="Who does the work at HHS?" /></div>
       </div>
-      <a href="/projects/sunlight-recompete-radar#brief" class="traps-graphic" aria-label="Read the brief: four traps in public contract data">
+      <a href="/projects/sunlight-recompete-radar#brief" id="traps" class="traps-graphic anchor-target" aria-label="Read the brief: four traps in public contract data">
         <picture class="wide-picture">
           <source media="(max-width: 760px)" srcset="/images/visuals/four-traps-mobile.webp" width="390" height="996" />
           <img class="wide-graphic" src="/images/visuals/four-traps.webp" alt="Four traps in public contract data. 1: a date format erased 445,864 option dates; the fix restored 445,864 (92% of 484,242). 2: subcontract reports double-count; summing every report gives $107.8B, keeping the latest valid report gives $50.7B. 3: 999 is used as a placeholder bid count; raw rows with a blank award type average 78 bids, real order-level competition is about two or three. 4: tie-rate chart of candidates tied at the maximum score shows 54% for the first score and under 8% after the rebuild; retention AUC rose from 0.56 to 0.84, with a placebo window still at 0.80, so it is a ranking, not odds." width="1600" height="900" loading="lazy" />
@@ -205,7 +206,7 @@ const shorts = [
 <style>
   .anchor-target { scroll-margin-top: 70px; }
 
-  .hero { padding: 64px 24px 64px; border-bottom: 1px solid var(--border); }
+  .hero { padding: 64px 24px 64px; border-bottom: 1px solid var(--border); background: var(--bg); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 56px; }
   .hero-copy, .hero-story { min-width: 0; }
   .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -275,13 +276,7 @@ const shorts = [
   .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
   .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  .hero-art {
-    width: 100%;
-    height: auto;
-    display: block;
-    -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
-    mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
-  }
+  .hero-art { width: 100%; height: auto; display: block; }
   .wide-picture { display: block; }
   .wide-link { display: block; margin-top: 24px; text-decoration: none; border-radius: 12px; }
   .wide-graphic { width: 100%; height: auto; display: block; margin-top: 28px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .3s cubic-bezier(.16,1,.3,1); }
